@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zhu 的工作台</title>
+<style>
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:linear-gradient(160deg,#1b2340,#3a4a7a 55%,#7a6a9a);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border-radius:24px;padding:36px 32px;max-width:520px;width:88%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+h1{margin:0 0 6px;font-size:34px} p{opacity:.85;margin:0 0 24px}
+#clock{font-size:52px;font-weight:700;letter-spacing:2px;margin:10px 0 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:14px;border-radius:14px;font-size:16px}
+a:hover{background:rgba(255,255,255,.28)}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>zhu 的工作台</h1>
+<p>个人主页式工作台，好看优先</p>
+<div id="clock">--:--</div>
+<div class="grid">
+<a href="https://mail.google.com">Gmail</a>
+<a href="https://calendar.google.com">Google 日历</a>
+<a href="https://www.reddit.com">Reddit</a>
+<a href="https://x.com">X</a>
+<a href="https://github.com/z2657525784-prog">GitHub</a>
+<a href="https://www.youtube.com">YouTube</a>
+</div>
+</div>
+<script>
+function tick(){const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
