@@ -1,4 +1,12 @@
 .DS_Store
 node_modules/
 .env
+.env.*
 *.log
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials*
+*secret*
+*token*
