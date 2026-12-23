@@ -5,32 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>zhu 的工作台</title>
 <style>
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:linear-gradient(160deg,#1b2340,#3a4a7a 55%,#7a6a9a);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border-radius:24px;padding:36px 32px;max-width:520px;width:88%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
-h1{margin:0 0 6px;font-size:34px} p{opacity:.85;margin:0 0 24px}
-#clock{font-size:52px;font-weight:700;letter-spacing:2px;margin:10px 0 26px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);padding:14px;border-radius:14px;font-size:16px}
-a:hover{background:rgba(255,255,255,.28)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#111827;color:#e5e7eb;min-height:100vh;padding:40px 20px}
+.wrap{max-width:900px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+h1{margin:0;font-size:30px;font-weight:600}.sub{color:#9ca3af;margin-top:6px}
+#clock{font-size:42px;font-weight:700;text-align:right}#date{color:#9ca3af;text-align:right;margin-top:4px}
+input{width:100%;padding:14px 18px;border-radius:12px;border:1px solid #374151;background:#1f2937;color:#fff;font-size:16px;margin-bottom:32px;outline:none}
+h2{font-size:15px;color:#9ca3af;letter-spacing:2px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+a{display:flex;align-items:center;gap:12px;background:#1f2937;border:1px solid #374151;border-radius:12px;padding:16px;color:#fff;text-decoration:none}
+a:hover{border-color:#60a5fa;background:#243044}
+.icon{width:38px;height:38px;border-radius:9px;background:#374151;display:flex;align-items:center;justify-content:center;font-weight:700}
+.name{font-weight:600}.desc{color:#9ca3af;font-size:13px;margin-top:2px}
 </style>
 </head>
 <body>
-<div class="card">
-<h1>zhu 的工作台</h1>
-<p>个人主页式工作台，好看优先</p>
-<div id="clock">--:--</div>
+<div class="wrap">
+<header>
+<div><h1>zhu 的工作台</h1><div class="sub">简洁优先，常用入口都在这里</div></div>
+<div><div id="clock">--:--</div><div id="date"></div></div>
+</header>
+<input id="q" placeholder="搜索，或输入网址回车打开" autocomplete="off">
+<h2>日常</h2>
 <div class="grid">
-<a href="https://mail.google.com">Gmail</a>
-<a href="https://calendar.google.com">Google 日历</a>
-<a href="https://www.reddit.com">Reddit</a>
-<a href="https://x.com">X</a>
-<a href="https://github.com/z2657525784-prog">GitHub</a>
-<a href="https://www.youtube.com">YouTube</a>
+<a href="https://mail.google.com"><span class="icon">G</span><span><span class="name">Gmail</span><div class="desc">邮箱</div></span></a>
+<a href="https://calendar.google.com"><span class="icon">日</span><span><span class="name">Google 日历</span><div class="desc">日程安排</div></span></a>
+<a href="https://www.youtube.com"><span class="icon">▶</span><span><span class="name">YouTube</span><div class="desc">视频</div></span></a>
+</div>
+<h2>资讯</h2>
+<div class="grid">
+<a href="https://www.reddit.com"><span class="icon">R</span><span><span class="name">Reddit</span><div class="desc">论坛资讯</div></span></a>
+<a href="https://x.com"><span class="icon">X</span><span><span class="name">X</span><div class="desc">动态</div></span></a>
+</div>
+<h2>开发</h2>
+<div class="grid">
+<a href="https://github.com/z2657525784-prog"><span class="icon">⌘</span><span><span class="name">GitHub</span><div class="desc">我的仓库</div></span></a>
 </div>
 </div>
 <script>
-function tick(){const d=new Date();document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function tick(){const d=new Date();clock.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');date.textContent=d.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});}
 tick();setInterval(tick,1000);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&q.value.trim()){const v=q.value.trim();location.href=v.includes('.')&&!v.includes(' ')?(v.startsWith('http')?v:'https://'+v):'https://www.google.com/search?q='+encodeURIComponent(v);}});
 </script>
 </body>
 </html>
