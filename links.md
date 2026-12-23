@@ -6,3 +6,4 @@
 - [X](https://x.com)
 - [GitHub](https://github.com/z2657525784-prog)
 - [YouTube](https://www.youtube.com)
+- [Muse 玩法手册收藏](notes/muse-playbook.md)
